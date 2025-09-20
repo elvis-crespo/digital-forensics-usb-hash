@@ -1,0 +1,43 @@
+Reporte Final 
+
+
+1. Valores hash (MD5, SHA1) de la imagen forense generados por Autopsy(usé FTK Imager).
+	MD5 Hash               7e2d4dcd1b97899fb3b324d840e291ca
+	SHA1 Hash 	       ab0e7373480170700433ff42dfa2a9d4448c6853
+
+2. Valor SHA256 de la imagen, calculado con PowerShell.
+	SHA256                 92A0DA02D7B6270DF1708E2D73DA55F713577B7D97E548AB9B9DD0AC8C793F01       C:\tarea\IMG_USB_EVIDENCIA.001
+
+3. Valores hash SHA256 del archivo antes y después de la modificación.	
+	Antes
+	SHA256          C3E2DBBB739166E978FDFBE441CABE4C5DBEB5E54DD2793F62B25EAE5F8A474B       C:\tarea\confidencial.docx
+
+	Después
+	SHA256          75E25A50E57E9174F2CB025EECD57DD7005737ABD060698BFDDC36E95F321F26       D:\confidencial.docx
+	
+4. Análisis: Explica, con base en los resultados, por qué el hashing es el pilar de la integridad forense.
+	El hashing es fundamental en informática forense porque permite garantizar que los datos no se han alterado desde que fueron capturados. 
+	Cada archivo y cada imagen forense tiene un valor único de hash; si cambia aunque sea un bit, el hash cambia completamente. 
+   	Esto nos ayuda a demostrar que la evidencia que presentamos es idéntica a la original y que no ha sido manipulada.
+
+5. Reflexión Autónoma: ¿Qué ventajas le ves a Autopsy frente a otras herramientas que hayas usado o conocido?
+	Autopsy me parece muy práctico y fácil de usar. La interfaz es clara y permite ver los archivos, calcular los hashes y exportar evidencia de manera sencilla. 
+	Todo está centralizado en un solo lugar, lo que facilita el trabajo sin necesidad de aprender muchos comandos. No he usado otras herramientas similares, 
+	pero Autopsy parece suficiente para realizar todo el análisis sin complicaciones.
+
+
+
+Parte 1 punto 4 
+Reflexiona: ¿Por qué es una buena práctica verificar con otra herramienta?
+Verificar con otra herramienta es importante porque nos permite estar seguros de que los resultados son correctos. Aunque Autopsy genere un hash, 
+siempre puede haber errores o fallos durante la adquisición de la evidencia. Al usar otra herramienta, como PowerShell, confirmamos que los valores 
+coinciden y que la imagen forense realmente es idéntica al original. Esto ayuda a mantener la integridad de la evidencia y da confianza de que los datos no fueron modificados.
+
+//comandos usados
+Get-FileHash -Algorithm SHA256 -Path "C:\tarea\IMG_USB_EVIDENCIA.001"
+Get-FileHash -Algorithm SHA256 -Path "C:\tarea\confidencial.docx"
+
+//Guía para crear imagen en FTK Imager
+https://www.youtube.com/watch?v=EY3aP8Yagms&t=156s
+
+
